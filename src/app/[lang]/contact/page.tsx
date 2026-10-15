@@ -1,0 +1,66 @@
+import type { Metadata } from "next";
+import { Container, PageHero } from "@/components/ui";
+import { getDictionary, getLocale } from "@/i18n/get-dictionary";
+import { site } from "@/lib/site";
+import { ContactForm } from "./contact-form";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const dict = await getDictionary();
+  return { title: dict.nav.contact, description: dict.contactPage.subtitle };
+}
+
+export default async function ContactPage() {
+  const locale = await getLocale();
+  const dict = await getDictionary();
+  const page = dict.contactPage;
+
+  return (
+    <>
+      <PageHero eyebrow={page.eyebrow} title={page.title} subtitle={page.subtitle} />
+      <section className="py-16 sm:py-24">
+        <Container className="grid gap-12 lg:grid-cols-[1fr_2fr]">
+          <aside className="space-y-10">
+            <div>
+              <h2 className="text-sm font-semibold text-muted">{page.emailLabel}</h2>
+              <a href={`mailto:${site.email}`} className="mt-2 block text-xl font-medium hover:text-accent">
+                {site.email}
+              </a>
+            </div>
+            <div>
+              <h2 className="text-sm font-semibold text-muted">{page.phoneLabel}</h2>
+              <a
+                href={`tel:${site.phone.replace(/\s/g, "")}`}
+                dir="ltr"
+                className="mt-2 block text-start text-xl font-medium hover:text-accent"
+              >
+                {site.phone}
+              </a>
+            </div>
+            <div>
+              <h2 className="text-sm font-semibold text-muted">{page.followLabel}</h2>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {site.socials.map((s) => (
+                  <li key={s.label}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-block rounded-full border border-line px-4 py-2 text-sm transition-colors hover:border-accent hover:text-accent"
+                    >
+                      {s.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+          <ContactForm
+            locale={locale}
+            t={page.form}
+            services={dict.services.map(({ id, title }) => ({ id, title }))}
+          />
+        </Container>
+      </section>
+    </>
+  );
+}
