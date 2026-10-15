@@ -2,8 +2,10 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Theme-aware tokens: "ink" is the page background, "paper" the main text color.
-   "night" stays dark in both themes (text on orange, badges over gradients). */
+/* Noqta brand: forest green #12261E, lime #C6F135, cream #EEF2E6.
+   "ink" is the page background, "paper" the main text color.
+   "accent" is the lime fill; "accent-fg" is lime text that stays readable on light backgrounds.
+   "night" / "cream" stay fixed in both themes (text on lime, badges over imagery). */
 @theme inline {
   --color-ink: var(--ink);
   --color-surface: var(--surface);
@@ -11,35 +13,37 @@
   --color-line: var(--line);
   --color-paper: var(--paper);
   --color-muted: var(--muted);
-  --color-accent: var(--accent);
-  --color-accent-soft: #ff8a5c;
-  --color-night: #0a0a0d;
+  --color-accent: #c6f135;
+  --color-accent-soft: #d6f76a;
+  --color-accent-fg: var(--accent-fg);
+  --color-night: #12261e;
+  --color-cream: #eef2e6;
 
   --font-sans: var(--font-display), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
   color-scheme: light;
-  --ink: #fafaf9;
+  --ink: #f3f6ec;
   --surface: #ffffff;
-  --surface-2: #f0efed;
-  --line: #e4e2df;
-  --paper: #0a0a0d;
-  --muted: #5c5c66;
-  --accent: #ec4d12;
-  --dot: rgb(0 0 0 / 0.08);
+  --surface-2: #e6ecdc;
+  --line: #d5dec8;
+  --paper: #12261e;
+  --muted: #4f6459;
+  --accent-fg: #467a0e;
+  --dot: rgb(18 38 30 / 0.09);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --ink: #0a0a0d;
-  --surface: #131318;
-  --surface-2: #1b1b22;
-  --line: #2a2a33;
-  --paper: #f5f5f4;
-  --muted: #a1a1aa;
-  --accent: #ff5a1f;
-  --dot: rgb(255 255 255 / 0.09);
+  --ink: #12261e;
+  --surface: #183229;
+  --surface-2: #1f3d32;
+  --line: #2b4a3e;
+  --paper: #eef2e6;
+  --muted: #a3b5ab;
+  --accent-fg: #c6f135;
+  --dot: rgb(238 242 230 / 0.08);
 }
 
 html:lang(ar) {

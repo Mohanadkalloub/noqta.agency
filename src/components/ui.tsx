@@ -5,11 +5,21 @@ export function Container({ className = "", children }: { className?: string; ch
   return <div className={`mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 ${className}`}>{children}</div>;
 }
 
+/**
+ * The نُقطة wordmark from the brand logo, used as a mask so it takes the current text
+ * color in light and dark mode. The lime dot sits to its left, as in the original.
+ * Size it with font-size: the wordmark is 1em tall.
+ */
 export function Logo({ className = "" }: { className?: string }) {
   return (
-    <span className={`inline-flex items-baseline text-2xl font-bold tracking-tight ${className}`}>
-      noqta
-      <span className="ms-0.5 inline-block size-2.5 rounded-full bg-accent" aria-hidden />
+    <span dir="ltr" className={`inline-flex items-start text-[34px] ${className}`}>
+      <span className="me-[0.12em] mt-[0.58em] size-[0.37em] shrink-0 rounded-full bg-accent" aria-hidden />
+      <span
+        className="block h-[1em] w-[1.94em] bg-paper"
+        style={{ mask: "url(/brand/noqta-wordmark.png) center / contain no-repeat" }}
+        aria-hidden
+      />
+      <span className="sr-only">نقطة — Noqta</span>
     </span>
   );
 }
@@ -32,18 +42,25 @@ export function ArrowIcon({ className = "" }: { className?: string }) {
   );
 }
 
-type ButtonLinkProps = ComponentProps<typeof Link> & { variant?: "primary" | "secondary" | "inverse" };
-
 const buttonStyles = {
   primary: "bg-accent text-night hover:bg-accent-soft",
   secondary: "border border-line text-paper hover:border-paper",
-  inverse: "bg-night text-white hover:bg-night/85",
+  inverse: "bg-night text-cream hover:bg-night/85",
+  /** Outline button for use on the lime background */
+  "outline-night": "border border-night/30 text-night hover:border-night",
 };
 
-export function ButtonLink({ variant = "primary", className = "", children, ...props }: ButtonLinkProps) {
+type ButtonLinkProps = ComponentProps<typeof Link> & {
+  variant?: keyof typeof buttonStyles;
+  /** Opens in a new tab (Calendly, WhatsApp, social platforms) */
+  external?: boolean;
+};
+
+export function ButtonLink({ variant = "primary", external, className = "", children, ...props }: ButtonLinkProps) {
   return (
     <Link
       {...props}
+      {...(external && { target: "_blank", rel: "noreferrer" })}
       className={`group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors ${buttonStyles[variant]} ${className}`}
     >
       {children}
@@ -54,7 +71,7 @@ export function ButtonLink({ variant = "primary", className = "", children, ...p
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <p className="inline-flex items-center gap-2 text-sm font-medium text-accent">
+    <p className="inline-flex items-center gap-2 text-sm font-medium text-accent-fg">
       <span className="size-1.5 rounded-full bg-accent" aria-hidden />
       {children}
     </p>

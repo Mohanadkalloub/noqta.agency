@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Container, PageHero } from "@/components/ui";
+import { ButtonLink, Container, PageHero } from "@/components/ui";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { site } from "@/lib/site";
 import { ContactForm } from "./contact-form";
@@ -21,16 +21,18 @@ export default async function ContactPage() {
         <Container className="grid gap-12 lg:grid-cols-[1fr_2fr]">
           <aside className="space-y-10">
             <div>
-              <h2 className="text-sm font-semibold text-muted">{page.emailLabel}</h2>
-              <a href={`mailto:${site.email}`} className="mt-2 block text-xl font-medium hover:text-accent">
-                {site.email}
-              </a>
+              <h2 className="text-sm font-semibold text-muted">{page.bookLabel}</h2>
+              <ButtonLink href={site.calendly} external className="mt-3">
+                {page.bookCta}
+              </ButtonLink>
             </div>
             <div>
-              <h2 className="text-sm font-semibold text-muted">{page.phoneLabel}</h2>
+              <h2 className="text-sm font-semibold text-muted">{page.whatsappLabel}</h2>
               <a
-                href={`tel:${site.phone.replace(/\s/g, "")}`}
-                className="mt-2 block text-xl font-medium hover:text-accent"
+                href={site.whatsapp}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-2 block text-xl font-medium hover:text-accent-fg"
               >
                 <span dir="ltr">{site.phone}</span>
               </a>
@@ -38,13 +40,13 @@ export default async function ContactPage() {
             <div>
               <h2 className="text-sm font-semibold text-muted">{page.followLabel}</h2>
               <ul className="mt-3 flex flex-wrap gap-2">
-                {site.socials.map((s) => (
-                  <li key={s.label}>
+                {site.platforms.map((s) => (
+                  <li key={s.id}>
                     <a
                       href={s.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-block rounded-full border border-line px-4 py-2 text-sm transition-colors hover:border-accent hover:text-accent"
+                      className="inline-block rounded-full border border-line px-4 py-2 text-sm transition-colors hover:border-accent hover:text-accent-fg"
                     >
                       {s.label}
                     </a>

@@ -30,7 +30,7 @@ export default async function ServicesPage() {
               </div>
               <p className="text-lg text-muted">{service.description}</p>
               <div>
-                <h3 className="text-sm font-semibold text-accent">{page.deliverablesLabel}</h3>
+                <h3 className="text-sm font-semibold text-accent-fg">{page.deliverablesLabel}</h3>
                 <ul className="mt-4 space-y-2.5">
                   {service.deliverables.map((item) => (
                     <li key={item} className="flex items-center gap-3">
@@ -51,7 +51,7 @@ export default async function ServicesPage() {
           <ol className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             {dict.home.process.map((step, i) => (
               <li key={step.title} className="rounded-2xl border border-line bg-surface p-7">
-                <p className="text-sm text-accent tabular-nums">{String(i + 1).padStart(2, "0")}</p>
+                <p className="text-sm text-accent-fg tabular-nums">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="mt-3 text-xl font-semibold">{step.title}</h3>
                 <p className="mt-3 text-muted">{step.text}</p>
               </li>

@@ -1,6 +1,7 @@
-import { CtaBand, ProjectCard, ServiceCard } from "@/components/sections";
+import { CtaBand, PlatformLinks, ServiceCard, TopicCard } from "@/components/sections";
 import { ButtonLink, Container, Eyebrow, SectionHeading } from "@/components/ui";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
+import { site } from "@/lib/site";
 
 export default async function HomePage() {
   const locale = await getLocale();
@@ -12,39 +13,41 @@ export default async function HomePage() {
       {/* Hero */}
       <section className="dot-grid relative overflow-hidden border-b border-line">
         <div
-          className="animate-float absolute -end-20 -top-16 size-56 rounded-full bg-accent opacity-35 blur-[2px] sm:top-16 sm:size-96 lg:end-10 lg:opacity-90"
+          className="animate-float absolute -end-20 -top-16 size-56 rounded-full bg-accent opacity-40 sm:top-20 sm:size-80 lg:end-16 lg:opacity-100"
           aria-hidden
         />
-        <div className="absolute -end-10 top-10 size-[32rem] rounded-full bg-accent/20 blur-3xl" aria-hidden />
+        <div className="absolute -end-10 top-10 size-[32rem] rounded-full bg-accent/15 blur-3xl" aria-hidden />
         <Container className="relative py-24 sm:py-36">
           <Eyebrow>{home.eyebrow}</Eyebrow>
-          <h1 className="mt-6 max-w-4xl text-5xl leading-[1.05] font-bold tracking-tight text-balance sm:text-7xl">
+          <h1 className="mt-6 max-w-4xl text-5xl leading-[1.08] font-bold tracking-tight text-balance sm:text-7xl">
             {home.title}
           </h1>
           <p className="mt-8 max-w-xl text-lg text-muted text-pretty sm:text-xl">{home.subtitle}</p>
           <div className="mt-10 flex flex-wrap gap-4">
-            <ButtonLink href={`/${locale}/contact`}>{home.primaryCta}</ButtonLink>
-            <ButtonLink href={`/${locale}/work`} variant="secondary">
+            <ButtonLink href={site.calendly} external>
+              {home.primaryCta}
+            </ButtonLink>
+            <ButtonLink href={`/${locale}/channel`} variant="secondary">
               {home.secondaryCta}
             </ButtonLink>
           </div>
         </Container>
       </section>
 
-      {/* Stats */}
-      <section className="border-b border-line">
-        <Container className="grid grid-cols-2 lg:grid-cols-4">
-          {home.stats.map((stat) => (
-            <div key={stat.label} className="border-line py-10 odd:border-e odd:pe-4 even:ps-4 lg:border-e lg:px-8 lg:first:ps-0 lg:last:border-e-0">
-              <p className="text-4xl font-bold tracking-tight sm:text-5xl">{stat.value}</p>
-              <p className="mt-2 text-muted">{stat.label}</p>
-            </div>
-          ))}
+      {/* What we expose */}
+      <section className="py-24">
+        <Container>
+          <SectionHeading title={home.topicsTitle} subtitle={home.topicsSubtitle} />
+          <div className="grid gap-5 md:grid-cols-3">
+            {dict.topics.map((topic, i) => (
+              <TopicCard key={topic.id} topic={topic} index={i} />
+            ))}
+          </div>
         </Container>
       </section>
 
       {/* Services */}
-      <section className="py-24">
+      <section className="border-y border-line bg-surface/40 py-24">
         <Container>
           <SectionHeading
             title={home.servicesTitle}
@@ -63,28 +66,30 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* Selected work */}
-      <section className="border-y border-line bg-surface/40 py-24">
-        <Container>
-          <SectionHeading
-            title={home.workTitle}
-            subtitle={home.workSubtitle}
-            action={
-              <ButtonLink href={`/${locale}/work`} variant="secondary">
-                {dict.common.viewAll}
-              </ButtonLink>
-            }
-          />
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {dict.projects.slice(0, 3).map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
+      {/* Promise */}
+      <section className="py-24">
+        <Container className="grid gap-12 lg:grid-cols-2 lg:items-center">
+          <div>
+            <h2 className="text-3xl font-bold tracking-tight sm:text-5xl">{home.promiseTitle}</h2>
+            <p className="mt-4 max-w-md text-lg text-muted">{home.promiseSubtitle}</p>
           </div>
+          <ul className="divide-y divide-line rounded-2xl border border-line bg-surface">
+            {home.promise.map((item) => (
+              <li key={item} className="flex items-center gap-4 px-6 py-5 text-lg font-medium">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-night" aria-hidden>
+                  <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+                    <path d="M6 6l8 8M14 6l-8 8" />
+                  </svg>
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
       {/* Process */}
-      <section className="py-24">
+      <section className="border-y border-line bg-surface/40 py-24">
         <Container>
           <SectionHeading title={home.processTitle} />
           <ol className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
@@ -100,19 +105,19 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* Testimonial */}
-      <section className="border-y border-line bg-surface/40 py-24">
+      {/* Channel */}
+      <section className="py-24">
         <Container>
-          <figure className="mx-auto max-w-4xl text-center">
-            <span className="mx-auto block size-4 rounded-full bg-accent" aria-hidden />
-            <blockquote className="mt-8 text-2xl leading-snug font-medium text-balance sm:text-4xl">
-              <q>{home.testimonial.quote}</q>
-            </blockquote>
-            <figcaption className="mt-8">
-              <p className="font-semibold">{home.testimonial.author}</p>
-              <p className="text-muted">{home.testimonial.role}</p>
-            </figcaption>
-          </figure>
+          <SectionHeading
+            title={home.channelTitle}
+            subtitle={home.channelSubtitle}
+            action={
+              <ButtonLink href={`/${locale}/channel`} variant="secondary">
+                {home.secondaryCta}
+              </ButtonLink>
+            }
+          />
+          <PlatformLinks followLabel={dict.common.follow} />
         </Container>
       </section>
 

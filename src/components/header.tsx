@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { localeNames, locales, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
+import { site } from "@/lib/site";
 import { ThemeToggle } from "./theme-toggle";
 import { ButtonLink, Container, Logo } from "./ui";
 
@@ -18,7 +19,7 @@ export function Header({ locale, nav }: Props) {
 
   const links = [
     { href: `/${locale}/services`, label: nav.services },
-    { href: `/${locale}/work`, label: nav.work },
+    { href: `/${locale}/channel`, label: nav.channel },
     { href: `/${locale}/about`, label: nav.about },
     { href: `/${locale}/contact`, label: nav.contact },
   ];
@@ -50,7 +51,7 @@ export function Header({ locale, nav }: Props) {
         <div className="hidden items-center gap-3 md:flex">
           <ThemeToggle label={nav.theme} />
           <LanguageLink href={switchHref} locale={otherLocale} />
-          <ButtonLink href={`/${locale}/contact`} className="px-5 py-2.5">
+          <ButtonLink href={site.calendly} external className="px-5 py-2.5">
             {nav.cta}
           </ButtonLink>
         </div>
@@ -93,7 +94,7 @@ export function Header({ locale, nav }: Props) {
             ))}
             <div className="mt-4 flex items-center justify-between gap-4">
               <LanguageLink href={switchHref} locale={otherLocale} />
-              <ButtonLink href={`/${locale}/contact`}>{nav.cta}</ButtonLink>
+              <ButtonLink href={site.calendly} external>{nav.cta}</ButtonLink>
             </div>
           </Container>
         </div>

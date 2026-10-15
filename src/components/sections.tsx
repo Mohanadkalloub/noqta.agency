@@ -1,13 +1,14 @@
-import { getDictionary, getLocale } from "@/i18n/get-dictionary";
+import { getDictionary } from "@/i18n/get-dictionary";
 import type { Dictionary } from "@/i18n/dictionaries/en";
-import { ButtonLink, Container } from "./ui";
+import { site } from "@/lib/site";
+import { ArrowIcon, ButtonLink, Container } from "./ui";
 
 type Service = Dictionary["services"][number];
-type Project = Dictionary["projects"][number];
+type Topic = Dictionary["topics"][number];
 
 export function ServiceCard({ service, index }: { service: Service; index: number }) {
   return (
-    <article className="group relative flex flex-col rounded-2xl border border-line bg-surface p-7 transition-colors hover:border-accent/60">
+    <article className="group relative flex flex-col rounded-2xl border border-line bg-surface p-7 transition-colors hover:border-accent">
       <span className="text-sm font-medium text-muted tabular-nums">{String(index + 1).padStart(2, "0")}</span>
       <h3 className="mt-6 text-xl font-semibold">{service.title}</h3>
       <p className="mt-3 text-muted">{service.short}</p>
@@ -16,30 +17,53 @@ export function ServiceCard({ service, index }: { service: Service; index: numbe
   );
 }
 
-export function ProjectCard({ project }: { project: Project }) {
+export function TopicCard({ topic, index }: { topic: Topic; index: number }) {
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface">
-      <div className={`relative aspect-[4/3] overflow-hidden bg-gradient-to-br ${project.gradient}`}>
-        <div className="dot-grid absolute inset-0 opacity-60" aria-hidden />
-        <span
-          className="absolute inset-0 m-auto size-24 rounded-full bg-white/90 shadow-2xl transition-transform duration-500 group-hover:scale-125"
-          aria-hidden
-        />
-        <span className="absolute start-4 top-4 rounded-full bg-night/70 px-3 py-1 text-xs font-medium text-white backdrop-blur">
-          {project.category}
-        </span>
-      </div>
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="text-xl font-semibold">{project.title}</h3>
-        <p className="mt-2 flex-1 text-muted">{project.summary}</p>
-        <p className="mt-5 text-sm font-semibold text-accent">{project.result}</p>
-      </div>
+    <article className="relative overflow-hidden rounded-2xl border border-line bg-surface p-8">
+      <span
+        className="absolute -end-5 -top-5 flex size-20 items-end justify-start rounded-full bg-accent pb-5 ps-6 text-lg font-bold text-night tabular-nums"
+        aria-hidden
+      >
+        {index + 1}
+      </span>
+      <h3 className="mt-10 text-2xl font-bold">{topic.title}</h3>
+      <p className="mt-3 text-muted">{topic.text}</p>
     </article>
   );
 }
 
+export function PlatformLinks({ followLabel }: { followLabel: string }) {
+  return (
+    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      {site.platforms.map((p) => (
+        <li key={p.id}>
+          <a
+            href={p.href}
+            target="_blank"
+            rel="noreferrer"
+            className="group flex h-full flex-col justify-between gap-8 rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-accent"
+          >
+            <span className="flex items-center justify-between">
+              <span className="text-lg font-semibold">{p.label}</span>
+              <span className="size-2.5 rounded-full bg-accent" aria-hidden />
+            </span>
+            <span>
+              <span dir="ltr" className="block text-muted">
+                {p.handle}
+              </span>
+              <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-accent-fg">
+                {followLabel}
+                <ArrowIcon className="transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
+              </span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export async function CtaBand() {
-  const locale = await getLocale();
   const { cta } = await getDictionary();
   return (
     <section className="py-24">
@@ -50,9 +74,14 @@ export async function CtaBand() {
           <div className="relative max-w-2xl">
             <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-5xl">{cta.title}</h2>
             <p className="mt-4 text-lg text-night/75">{cta.text}</p>
-            <ButtonLink href={`/${locale}/contact`} variant="inverse" className="mt-8">
-              {cta.button}
-            </ButtonLink>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <ButtonLink href={site.calendly} external variant="inverse">
+                {cta.button}
+              </ButtonLink>
+              <ButtonLink href={site.whatsapp} external variant="outline-night">
+                {cta.whatsapp}
+              </ButtonLink>
+            </div>
           </div>
         </div>
       </Container>

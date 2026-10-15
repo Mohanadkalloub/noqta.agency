@@ -51,6 +51,7 @@ export function ContactForm({ locale, t, services }: Props) {
               {s.title}
             </option>
           ))}
+          <option value={t.collabOption}>{t.collabOption}</option>
         </select>
       </Field>
       <Field label={t.budget} id="budget">

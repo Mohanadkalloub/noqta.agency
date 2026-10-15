@@ -15,7 +15,7 @@ npm run build      # production build
 | What | File |
 | --- | --- |
 | All page text (EN / AR) | `src/i18n/dictionaries/en.ts`, `ar.ts` |
-| Email, phone, socials | `src/lib/site.ts` |
+| WhatsApp, Calendly, social platforms | `src/lib/site.ts` |
 | Colors & fonts | `src/app/globals.css` (`@theme`) |
 | Pages | `src/app/[lang]/…` |
 | Language redirect | `src/proxy.ts` |
