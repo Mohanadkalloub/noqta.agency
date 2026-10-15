@@ -40,9 +40,9 @@ export async function Footer() {
                 {site.email}
               </a>
             </li>
-            <li dir="ltr" className="text-start">
+            <li>
               <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="transition-colors hover:text-paper">
-                {site.phone}
+                <span dir="ltr">{site.phone}</span>
               </a>
             </li>
           </ul>

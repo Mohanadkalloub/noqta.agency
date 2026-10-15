@@ -30,10 +30,9 @@ export default async function ContactPage() {
               <h2 className="text-sm font-semibold text-muted">{page.phoneLabel}</h2>
               <a
                 href={`tel:${site.phone.replace(/\s/g, "")}`}
-                dir="ltr"
-                className="mt-2 block text-start text-xl font-medium hover:text-accent"
+                className="mt-2 block text-xl font-medium hover:text-accent"
               >
-                {site.phone}
+                <span dir="ltr">{site.phone}</span>
               </a>
             </div>
             <div>

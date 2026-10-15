@@ -64,7 +64,7 @@ export default async function AboutPage() {
               <div key={member.role}>
                 <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-surface-2">
                   <div className="dot-grid absolute inset-0" />
-                  <span className="absolute inset-0 m-auto flex size-20 items-center justify-center rounded-full bg-accent text-2xl font-bold text-ink">
+                  <span className="absolute inset-0 m-auto flex size-20 items-center justify-center rounded-full bg-accent text-2xl font-bold text-night">
                     {i + 1}
                   </span>
                 </div>

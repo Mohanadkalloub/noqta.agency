@@ -68,7 +68,7 @@ export function ContactForm({ locale, t, services }: Props) {
       </Field>
 
       {state.status === "error" && state.message && (
-        <p role="alert" className="text-sm text-red-400 sm:col-span-2">
+        <p role="alert" className="text-sm text-red-600 dark:text-red-400 sm:col-span-2">
           {state.message}
         </p>
       )}
@@ -76,7 +76,7 @@ export function ContactForm({ locale, t, services }: Props) {
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex items-center justify-center rounded-full bg-accent px-8 py-3.5 font-semibold text-ink transition-colors hover:bg-accent-soft disabled:opacity-60 sm:col-span-2 sm:justify-self-start"
+        className="inline-flex items-center justify-center rounded-full bg-accent px-8 py-3.5 font-semibold text-night transition-colors hover:bg-accent-soft disabled:opacity-60 sm:col-span-2 sm:justify-self-start"
       >
         {pending ? t.sending : t.submit}
       </button>
@@ -103,7 +103,7 @@ function Field({
         {label}
       </label>
       {children}
-      {error && <p className="text-sm text-red-400">{error}</p>}
+      {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
     </div>
   );
 }

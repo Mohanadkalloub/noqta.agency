@@ -5,6 +5,7 @@ import { Footer } from "@/components/footer";
 import { locales, localeDir } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { site } from "@/lib/site";
+import { themeScript } from "@/lib/theme";
 import "../globals.css";
 
 const display = Space_Grotesk({
@@ -52,7 +53,12 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
       lang={locale}
       dir={localeDir(locale)}
       className={`${display.variable} ${arabic.variable} antialiased`}
+      data-theme="dark"
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="flex min-h-dvh flex-col">
         <Header locale={locale} nav={dict.nav} />
         <main className="flex-1">{children}</main>

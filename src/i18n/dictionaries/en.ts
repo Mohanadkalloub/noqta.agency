@@ -13,6 +13,7 @@ export const en = {
     cta: "Start a project",
     menu: "Menu",
     close: "Close",
+    theme: "Toggle light / dark mode",
   },
   common: {
     learnMore: "Learn more",

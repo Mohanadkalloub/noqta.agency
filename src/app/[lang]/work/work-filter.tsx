@@ -23,7 +23,7 @@ export function WorkFilter({ allLabel, categories, items }: Props) {
             onClick={() => setActive(category)}
             className={`rounded-full border px-4 py-2 text-sm transition-colors ${
               active === category
-                ? "border-accent bg-accent text-ink"
+                ? "border-accent bg-accent text-night"
                 : "border-line text-muted hover:border-paper hover:text-paper"
             }`}
           >

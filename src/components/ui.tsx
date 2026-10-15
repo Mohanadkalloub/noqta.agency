@@ -35,9 +35,9 @@ export function ArrowIcon({ className = "" }: { className?: string }) {
 type ButtonLinkProps = ComponentProps<typeof Link> & { variant?: "primary" | "secondary" | "inverse" };
 
 const buttonStyles = {
-  primary: "bg-accent text-ink hover:bg-accent-soft",
+  primary: "bg-accent text-night hover:bg-accent-soft",
   secondary: "border border-line text-paper hover:border-paper",
-  inverse: "bg-ink text-paper hover:bg-ink/85",
+  inverse: "bg-night text-white hover:bg-night/85",
 };
 
 export function ButtonLink({ variant = "primary", className = "", children, ...props }: ButtonLinkProps) {

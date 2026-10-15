@@ -25,7 +25,7 @@ export function ProjectCard({ project }: { project: Project }) {
           className="absolute inset-0 m-auto size-24 rounded-full bg-white/90 shadow-2xl transition-transform duration-500 group-hover:scale-125"
           aria-hidden
         />
-        <span className="absolute start-4 top-4 rounded-full bg-ink/70 px-3 py-1 text-xs font-medium backdrop-blur">
+        <span className="absolute start-4 top-4 rounded-full bg-night/70 px-3 py-1 text-xs font-medium text-white backdrop-blur">
           {project.category}
         </span>
       </div>
@@ -44,12 +44,12 @@ export async function CtaBand() {
   return (
     <section className="py-24">
       <Container>
-        <div className="relative overflow-hidden rounded-3xl bg-accent px-8 py-16 text-ink sm:px-16">
-          <div className="absolute -end-20 -top-20 size-72 rounded-full bg-ink/10" aria-hidden />
-          <div className="absolute -bottom-24 end-40 size-48 rounded-full bg-ink/10" aria-hidden />
+        <div className="relative overflow-hidden rounded-3xl bg-accent px-8 py-16 text-night sm:px-16">
+          <div className="absolute -end-20 -top-20 size-72 rounded-full bg-night/10" aria-hidden />
+          <div className="absolute -bottom-24 end-40 size-48 rounded-full bg-night/10" aria-hidden />
           <div className="relative max-w-2xl">
             <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-5xl">{cta.title}</h2>
-            <p className="mt-4 text-lg text-ink/75">{cta.text}</p>
+            <p className="mt-4 text-lg text-night/75">{cta.text}</p>
             <ButtonLink href={`/${locale}/contact`} variant="inverse" className="mt-8">
               {cta.button}
             </ButtonLink>

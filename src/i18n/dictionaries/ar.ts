@@ -15,6 +15,7 @@ export const ar: Dictionary = {
     cta: "ابدأ مشروعك",
     menu: "القائمة",
     close: "إغلاق",
+    theme: "التبديل بين الوضع الفاتح والداكن",
   },
   common: {
     learnMore: "اعرف المزيد",

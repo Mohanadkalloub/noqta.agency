@@ -1,16 +1,45 @@
 @import "tailwindcss";
 
-@theme {
-  --color-ink: #0a0a0d;
-  --color-surface: #131318;
-  --color-surface-2: #1b1b22;
-  --color-line: #2a2a33;
-  --color-paper: #f5f5f4;
-  --color-muted: #a1a1aa;
-  --color-accent: #ff5a1f;
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Theme-aware tokens: "ink" is the page background, "paper" the main text color.
+   "night" stays dark in both themes (text on orange, badges over gradients). */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-paper: var(--paper);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
   --color-accent-soft: #ff8a5c;
+  --color-night: #0a0a0d;
 
   --font-sans: var(--font-display), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --ink: #fafaf9;
+  --surface: #ffffff;
+  --surface-2: #f0efed;
+  --line: #e4e2df;
+  --paper: #0a0a0d;
+  --muted: #5c5c66;
+  --accent: #ec4d12;
+  --dot: rgb(0 0 0 / 0.08);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #0a0a0d;
+  --surface: #131318;
+  --surface-2: #1b1b22;
+  --line: #2a2a33;
+  --paper: #f5f5f4;
+  --muted: #a1a1aa;
+  --accent: #ff5a1f;
+  --dot: rgb(255 255 255 / 0.09);
 }
 
 html:lang(ar) {
@@ -31,7 +60,7 @@ html:lang(ar) {
 
   ::selection {
     background: var(--color-accent);
-    color: var(--color-ink);
+    color: var(--color-night);
   }
 
   :focus-visible {
@@ -42,7 +71,7 @@ html:lang(ar) {
 
 /* Subtle dot-grid background used in hero sections */
 .dot-grid {
-  background-image: radial-gradient(circle, rgb(255 255 255 / 0.09) 1px, transparent 1px);
+  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 

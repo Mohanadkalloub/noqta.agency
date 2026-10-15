@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { localeNames, locales, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
+import { ThemeToggle } from "./theme-toggle";
 import { ButtonLink, Container, Logo } from "./ui";
 
 type Props = { locale: Locale; nav: Dictionary["nav"] };
@@ -46,25 +47,36 @@ export function Header({ locale, nav }: Props) {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-4 md:flex">
+        <div className="hidden items-center gap-3 md:flex">
+          <ThemeToggle label={nav.theme} />
           <LanguageLink href={switchHref} locale={otherLocale} />
           <ButtonLink href={`/${locale}/contact`} className="px-5 py-2.5">
             {nav.cta}
           </ButtonLink>
         </div>
 
-        <button
-          type="button"
-          className="inline-flex size-10 items-center justify-center rounded-full border border-line md:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? nav.close : nav.menu}
-          onClick={() => setOpenOn(open ? null : pathname)}
-        >
-          <svg viewBox="0 0 20 20" className="size-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
-            {open ? <path d="M5 5l10 10M15 5L5 15" /> : <path d="M3 6h14M3 14h14" />}
-          </svg>
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle label={nav.theme} />
+          <button
+            type="button"
+            className="inline-flex size-10 items-center justify-center rounded-full border border-line"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? nav.close : nav.menu}
+            onClick={() => setOpenOn(open ? null : pathname)}
+          >
+            <svg
+              viewBox="0 0 20 20"
+              className="size-5"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              aria-hidden
+            >
+              {open ? <path d="M5 5l10 10M15 5L5 15" /> : <path d="M3 6h14M3 14h14" />}
+            </svg>
+          </button>
+        </div>
       </Container>
 
       {open && (
