@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { IBM_Plex_Sans_Arabic, Space_Grotesk } from "next/font/google";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { InlineScript } from "@/components/inline-script";
 import { locales, localeDir } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { site } from "@/lib/site";
@@ -54,10 +55,11 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
       dir={localeDir(locale)}
       className={`${display.variable} ${arabic.variable} antialiased`}
       data-theme="dark"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <InlineScript html={themeScript} />
       </head>
       <body className="flex min-h-dvh flex-col">
         <Header locale={locale} nav={dict.nav} />
