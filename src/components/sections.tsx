@@ -88,3 +88,42 @@ export async function CtaBand() {
     </section>
   );
 }
+
+export async function GccSection() {
+  const { gcc } = await getDictionary();
+  return (
+    <section className="relative overflow-hidden border-y border-line bg-night py-24 text-cream dark:bg-surface">
+      <div className="dot-grid absolute inset-0 opacity-50 [--dot:rgb(238_242_230/0.08)]" aria-hidden />
+      <Container className="relative">
+        <p className="inline-flex items-center gap-2 text-sm font-medium text-accent">
+          <span className="size-1.5 rounded-full bg-accent" aria-hidden />
+          {gcc.eyebrow}
+        </p>
+        <h2 className="mt-5 max-w-3xl text-3xl font-bold tracking-tight text-balance sm:text-5xl">{gcc.title}</h2>
+        <p className="mt-4 text-lg text-cream/70">{gcc.subtitle}</p>
+
+        <ul className="mt-8 flex flex-wrap gap-2">
+          {gcc.countries.map((country) => (
+            <li
+              key={country}
+              className="inline-flex items-center gap-2 rounded-full border border-cream/15 bg-cream/5 px-4 py-2 text-sm font-medium"
+            >
+              <span className="size-1.5 rounded-full bg-accent" aria-hidden />
+              {country}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-cream/10 bg-cream/10 sm:grid-cols-2 lg:grid-cols-4">
+          {gcc.points.map((point, i) => (
+            <div key={point.title} className="bg-night p-7 dark:bg-surface">
+              <span className="text-sm text-accent tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-4 text-xl font-semibold">{point.title}</h3>
+              <p className="mt-3 text-cream/70">{point.text}</p>
+            </div>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}

@@ -3,7 +3,7 @@ import { IBM_Plex_Sans_Arabic, Space_Grotesk } from "next/font/google";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { InlineScript } from "@/components/inline-script";
-import { locales, localeDir } from "@/i18n/config";
+import { defaultLocale, locales, localeDir } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { site } from "@/lib/site";
 import { themeScript } from "@/lib/theme";
@@ -33,13 +33,14 @@ export async function generateMetadata(): Promise<Metadata> {
     description: dict.meta.description,
     alternates: {
       canonical: `/${locale}`,
-      languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])),
+      languages: { ...Object.fromEntries(locales.map((l) => [l, `/${l}`])), "x-default": `/${defaultLocale}` },
     },
     openGraph: {
       title: dict.meta.title,
       description: dict.meta.description,
       siteName: site.name,
-      locale,
+      locale: locale === "ar" ? "ar_SA" : "en_US",
+      alternateLocale: locale === "ar" ? ["ar_AE", "ar_QA", "ar_KW", "ar_BH", "ar_OM"] : ["ar_SA"],
       type: "website",
     },
   };

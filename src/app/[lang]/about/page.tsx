@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CtaBand, TopicCard } from "@/components/sections";
+import { CtaBand, GccSection, TopicCard } from "@/components/sections";
 import { Container, PageHero, SectionHeading } from "@/components/ui";
 import { getDictionary } from "@/i18n/get-dictionary";
 
@@ -40,6 +40,8 @@ export default async function AboutPage() {
           </div>
         </Container>
       </section>
+
+      <GccSection />
 
       <section className="py-24">
         <Container>

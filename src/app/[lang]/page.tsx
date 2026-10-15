@@ -1,4 +1,4 @@
-import { CtaBand, PlatformLinks, ServiceCard, TopicCard } from "@/components/sections";
+import { CtaBand, GccSection, PlatformLinks, ServiceCard, TopicCard } from "@/components/sections";
 import { ButtonLink, Container, Eyebrow, SectionHeading } from "@/components/ui";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { site } from "@/lib/site";
@@ -46,8 +46,10 @@ export default async function HomePage() {
         </Container>
       </section>
 
+      <GccSection />
+
       {/* Services */}
-      <section className="border-y border-line bg-surface/40 py-24">
+      <section className="py-24">
         <Container>
           <SectionHeading
             title={home.servicesTitle}
@@ -67,7 +69,7 @@ export default async function HomePage() {
       </section>
 
       {/* Promise */}
-      <section className="py-24">
+      <section className="border-y border-line bg-surface/40 py-24">
         <Container className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <div>
             <h2 className="text-3xl font-bold tracking-tight sm:text-5xl">{home.promiseTitle}</h2>
@@ -89,7 +91,7 @@ export default async function HomePage() {
       </section>
 
       {/* Process */}
-      <section className="border-y border-line bg-surface/40 py-24">
+      <section className="py-24">
         <Container>
           <SectionHeading title={home.processTitle} />
           <ol className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
@@ -106,7 +108,7 @@ export default async function HomePage() {
       </section>
 
       {/* Channel */}
-      <section className="py-24">
+      <section className="border-y border-line bg-surface/40 py-24">
         <Container>
           <SectionHeading
             title={home.channelTitle}

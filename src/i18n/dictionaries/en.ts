@@ -1,8 +1,8 @@
 export const en = {
   meta: {
-    title: "Noqta — Honest marketing agency & Arabic content brand",
+    title: "Noqta — Honest marketing agency for GCC brands",
     description:
-      "Noqta exposes scam tricks, marketing deceptions and thinking errors in short Arabic videos — and builds marketing for brands that would rather earn trust than trick people.",
+      "Noqta is an honest marketing agency for brands in Saudi Arabia, the UAE, Qatar, Kuwait, Bahrain and Oman — and an Arabic content brand that exposes scams, marketing tricks and thinking errors.",
   },
   nav: {
     home: "Home",
@@ -48,31 +48,31 @@ export const en = {
     {
       id: "video",
       title: "Short-form Video Content",
-      short: "Reels, TikToks and Shorts that hold attention — the way we do on our own channel.",
+      short: "Reels, TikToks, Snaps and Shorts in Arabic that sounds local — the way we do on our own channel.",
       description:
-        "We script, shoot and edit short Arabic videos built around one clear idea each — the same format that grows the Noqta channel.",
+        "We script, shoot and edit short videos in Khaliji and Modern Standard Arabic, each built around one clear idea — the same format that grows the Noqta channel.",
       deliverables: ["Concepts & scripts", "Filming & editing", "Motion graphics & captions", "Content calendars"],
     },
     {
       id: "social",
       title: "Social Media Management",
-      short: "Consistent, credible presence across every platform your audience uses.",
+      short: "A credible presence on the platforms the Gulf actually uses — Snapchat, TikTok, X and Instagram.",
       description:
-        "We plan, publish and manage your channels and community, so you show up every week with content worth following.",
-      deliverables: ["Platform strategy", "Publishing & community management", "Creator collaborations", "Monthly reporting"],
+        "We plan, publish and manage your channels and community, and run campaigns with licensed Gulf creators, so you show up every week with content worth following.",
+      deliverables: ["Platform strategy", "Publishing & community management", "Licensed creator campaigns", "Monthly reporting"],
     },
     {
       id: "ads",
       title: "Honest Performance Marketing",
       short: "Paid campaigns that convert without fake urgency or misleading claims.",
       description:
-        "Data-driven ads on Meta, TikTok, Google and YouTube — measured, optimized and built on offers people actually want.",
+        "Data-driven ads on Snapchat, TikTok, Meta, X, Google and YouTube, targeted across GCC markets — measured, optimized and built on offers people actually want.",
       deliverables: ["Campaign strategy", "Ad creative & copy", "Targeting & optimization", "Analytics & reporting"],
     },
     {
       id: "web",
       title: "Websites & Landing Pages",
-      short: "Fast, clear, bilingual websites with no dark patterns.",
+      short: "Fast, clear Arabic-first websites with no dark patterns.",
       description:
         "Arabic and English websites and landing pages designed to explain clearly and convert honestly — on every device.",
       deliverables: ["Websites & landing pages", "Arabic / RTL design", "Copywriting", "SEO foundations"],
@@ -87,16 +87,16 @@ export const en = {
     },
   ],
   home: {
-    eyebrow: "Honest marketing agency · Arabic content brand",
+    eyebrow: "Honest marketing for GCC brands · Arabic content brand",
     title: "We know every marketing trick. That's why we don't use them.",
     subtitle:
-      "On our channel we expose scams, marketing deceptions and thinking errors. For our clients, we build marketing that wins customers with clarity — not manipulation.",
+      "On our channel we expose scams, marketing deceptions and thinking errors. For brands across the Gulf, we build marketing that wins customers with clarity — not manipulation.",
     primaryCta: "Book a free call",
     secondaryCta: "Watch the channel",
     topicsTitle: "What we expose",
     topicsSubtitle: "Short Arabic videos. Every video = one new weak point.",
     servicesTitle: "What we do for brands",
-    servicesSubtitle: "Everything you need to grow — without tricking the people you want to keep.",
+    servicesSubtitle: "Everything a Gulf brand needs to grow — without tricking the people you want to keep.",
     channelTitle: "Follow Noqta",
     channelSubtitle: "New short videos every week, on every platform.",
     processTitle: "How we work",
@@ -115,8 +115,32 @@ export const en = {
       "No dark patterns in your website or funnel",
     ],
   },
+  gcc: {
+    eyebrow: "Built for the Gulf",
+    title: "Marketing made for GCC audiences — not translated for them.",
+    subtitle: "We serve brands across all six GCC countries.",
+    countries: ["Saudi Arabia", "UAE", "Qatar", "Kuwait", "Bahrain", "Oman"],
+    points: [
+      {
+        title: "Gulf platforms first",
+        text: "Snapchat, TikTok, X and Instagram drive the conversation in the Gulf. We create for how people there actually scroll.",
+      },
+      {
+        title: "Arabic that sounds local",
+        text: "Khaliji and Modern Standard Arabic written natively — never English copy run through a translator.",
+      },
+      {
+        title: "The Gulf calendar",
+        text: "Ramadan, Eid, national days and White Friday — campaigns planned months ahead, not the week before.",
+      },
+      {
+        title: "Licensed & compliant",
+        text: "We work with licensed creators and follow each country's advertising rules — no hidden ads, ever.",
+      },
+    ],
+  },
   cta: {
-    title: "Want marketing your customers can trust?",
+    title: "Growing a brand in the Gulf? Let's do it honestly.",
     text: "Book a free 30-minute call or message us on WhatsApp. No pressure, no tricks.",
     button: "Book a free call",
     whatsapp: "Message on WhatsApp",
@@ -125,7 +149,7 @@ export const en = {
     eyebrow: "Services",
     title: "Marketing that earns trust — and results.",
     subtitle:
-      "Pick a single service or bring us in end-to-end. Either way, everything we make follows one rule: no tricks.",
+      "For brands in Saudi Arabia, the UAE, Qatar, Kuwait, Bahrain and Oman. Pick a single service or bring us in end-to-end — everything we make follows one rule: no tricks.",
     deliverablesLabel: "What's included",
   },
   channelPage: {
@@ -137,7 +161,7 @@ export const en = {
     platformsTitle: "Watch and follow",
     collabTitle: "Collaborations & sponsorships",
     collabText:
-      "Want to reach an Arabic audience that values honesty? We partner with brands and organizations whose products we'd genuinely recommend.",
+      "Want to reach a Gulf and Arab audience that values honesty? We partner with brands and organizations whose products we'd genuinely recommend.",
     collabCta: "Discuss a collaboration",
   },
   aboutPage: {
@@ -145,7 +169,7 @@ export const en = {
     title: "One dot can change how you see everything.",
     story: [
       "Noqta (نقطة) means “dot” — the smallest mark in Arabic, yet it changes the meaning of a whole word. That's what we try to do with every video: one small point that changes how you see a scam, an ad, or your own decisions.",
-      "We started by exposing the tricks behind scams and manipulative marketing. Along the way we learned exactly what makes people trust — and distrust — a brand. Now we put that knowledge to work for businesses that want to grow honestly.",
+      "We started by exposing the tricks behind scams and manipulative marketing. Along the way we learned exactly what makes people trust — and distrust — a brand. Now we put that knowledge to work for businesses across the GCC that want to grow honestly.",
     ],
     valuesTitle: "What we believe",
     values: [
@@ -158,7 +182,7 @@ export const en = {
   contactPage: {
     eyebrow: "Contact",
     title: "Let's talk.",
-    subtitle: "Book a free call, message us on WhatsApp, or fill in the form. We usually reply within one business day.",
+    subtitle: "Book a free call, message us on WhatsApp, or fill in the form. We work on Gulf time and usually reply within one business day.",
     bookLabel: "Book a call",
     bookCta: "Pick a time on Calendly",
     whatsappLabel: "WhatsApp",
@@ -172,7 +196,7 @@ export const en = {
       collabOption: "Channel collaboration / sponsorship",
       budget: "Budget",
       budgetPlaceholder: "Select a range",
-      budgets: ["Under $1k", "$1k – $5k", "$5k – $15k", "$15k+"],
+      budgets: ["Under 5,000 SAR / AED", "5,000 – 20,000 SAR / AED", "20,000 – 50,000 SAR / AED", "50,000+ SAR / AED"],
       message: "Tell us about your project",
       submit: "Send message",
       sending: "Sending…",
@@ -186,7 +210,7 @@ export const en = {
     },
   },
   footer: {
-    tagline: "Honest marketing agency and Arabic content brand. We expose the tricks — and never use them.",
+    tagline: "Honest marketing for GCC brands and an Arabic content brand. We expose the tricks — and never use them.",
     explore: "Explore",
     getInTouch: "Get in touch",
     rights: "All rights reserved.",
