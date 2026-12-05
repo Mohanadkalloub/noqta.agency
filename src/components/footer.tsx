@@ -8,6 +8,7 @@ export async function Footer() {
   const dict = await getDictionary();
   const links = [
     { href: `/${locale}/services`, label: dict.nav.services },
+    { href: `/${locale}/work`, label: dict.nav.work },
     { href: `/${locale}/channel`, label: dict.nav.channel },
     { href: `/${locale}/about`, label: dict.nav.about },
     { href: `/${locale}/contact`, label: dict.nav.contact },

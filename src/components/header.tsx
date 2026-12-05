@@ -19,6 +19,7 @@ export function Header({ locale, nav }: Props) {
 
   const links = [
     { href: `/${locale}/services`, label: nav.services },
+    { href: `/${locale}/work`, label: nav.work },
     { href: `/${locale}/channel`, label: nav.channel },
     { href: `/${locale}/about`, label: nav.about },
     { href: `/${locale}/contact`, label: nav.contact },

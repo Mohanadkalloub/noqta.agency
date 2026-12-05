@@ -1,4 +1,4 @@
-import { CtaBand, GccSection, PlatformLinks, ServiceCard, TopicCard } from "@/components/sections";
+import { CtaBand, GccSection, PlatformLinks, ServiceCard, TopicCard, VideoGrid } from "@/components/sections";
 import { ButtonLink, Container, Eyebrow, SectionHeading } from "@/components/ui";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { site } from "@/lib/site";
@@ -34,8 +34,24 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* What we expose */}
+      {/* Latest videos */}
       <section className="py-24">
+        <Container>
+          <SectionHeading
+            title={home.workTitle}
+            subtitle={home.workSubtitle}
+            action={
+              <ButtonLink href={`/${locale}/work`} variant="secondary">
+                {dict.common.viewAll}
+              </ButtonLink>
+            }
+          />
+          <VideoGrid limit={4} />
+        </Container>
+      </section>
+
+      {/* What we expose */}
+      <section className="border-y border-line bg-surface/40 py-24">
         <Container>
           <SectionHeading title={home.topicsTitle} subtitle={home.topicsSubtitle} />
           <div className="grid gap-5 md:grid-cols-3">

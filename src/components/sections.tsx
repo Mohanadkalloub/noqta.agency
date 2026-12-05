@@ -1,7 +1,9 @@
-import { getDictionary } from "@/i18n/get-dictionary";
+import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { site } from "@/lib/site";
+import { videos } from "@/lib/videos";
 import { ArrowIcon, ButtonLink, Container } from "./ui";
+import { VideoCard } from "./video-card";
 
 type Service = Dictionary["services"][number];
 type Topic = Dictionary["topics"][number];
@@ -125,5 +127,27 @@ export async function GccSection() {
         </div>
       </Container>
     </section>
+  );
+}
+
+/** Grid of Noqta shorts. Pass `limit` to show only the latest few. */
+export async function VideoGrid({ limit }: { limit?: number }) {
+  const locale = await getLocale();
+  const { workPage } = await getDictionary();
+  const list = limit ? videos.slice(0, limit) : videos;
+  return (
+    <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4">
+      {list.map((v) => (
+        <VideoCard
+          key={v.id}
+          id={v.id}
+          title={v.title[locale]}
+          subtitle={v.subtitle[locale]}
+          tag={workPage.topics[v.topic]}
+          playLabel={workPage.play}
+          youtubeLabel={workPage.watchOnYoutube}
+        />
+      ))}
+    </div>
   );
 }

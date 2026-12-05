@@ -7,6 +7,7 @@ export const en = {
   nav: {
     home: "Home",
     services: "Services",
+    work: "Our work",
     channel: "Channel",
     about: "About",
     contact: "Contact",
@@ -97,6 +98,8 @@ export const en = {
     topicsSubtitle: "Short Arabic videos. Every video = one new weak point.",
     servicesTitle: "What we do for brands",
     servicesSubtitle: "Everything a Gulf brand needs to grow — without tricking the people you want to keep.",
+    workTitle: "Latest videos",
+    workSubtitle: "Arabic shorts made start to finish by us — script, voice, motion graphics and sound.",
     channelTitle: "Follow Noqta",
     channelSubtitle: "New short videos every week, on every platform.",
     processTitle: "How we work",
@@ -151,6 +154,18 @@ export const en = {
     subtitle:
       "For brands in Saudi Arabia, the UAE, Qatar, Kuwait, Bahrain and Oman. Pick a single service or bring us in end-to-end — everything we make follows one rule: no tricks.",
     deliverablesLabel: "What's included",
+  },
+  workPage: {
+    eyebrow: "Our work",
+    title: "Short Arabic videos, made start to finish by Noqta.",
+    subtitle:
+      "From idea to script, AI voice, motion graphics and sound effects — each short explains one money idea or exposes one marketing trick in under a minute. Press play on any video.",
+    play: "Play video",
+    watchOnYoutube: "Watch on YouTube",
+    topics: { money: "Money", marketing: "Marketing tricks" },
+    ctaTitle: "Want videos like these for your brand?",
+    ctaText: "Book a free call and tell us your idea — we'll show you how we'd turn it into a short.",
+    ctaButton: "Book a call on Calendly",
   },
   channelPage: {
     eyebrow: "The Noqta channel",
